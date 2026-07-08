@@ -15,6 +15,7 @@ import {
   Mail,
   MessageSquare,
   FolderTree,
+  Search,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -110,6 +111,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       path: "/admin/category-management",
     },
 
+    {
+      icon: <Search className="h-5 w-5" />,
+      label: "SEO Manager",
+      path: "/admin/seo",
+    },
     {
       icon: <Settings className="h-5 w-5" />,
       label: "Settings",

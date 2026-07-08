@@ -374,8 +374,8 @@ export default function OrderHistory() {
     <>
     <div className="relative">
       <div className="flex justify-center">
-        <div className="container p-16 relative top-16 mb-8">
-        <div className="flex flex-col  gap-4 mb-8">
+        <div className="container px-4 py-6 sm:px-6 md:px-8 lg:px-16 relative top-8 md:top-16 mb-8">
+        <div className="flex flex-col gap-4 mb-8">
           <Link href="/account">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
@@ -409,13 +409,13 @@ export default function OrderHistory() {
             {orders.map((order) => (
               <Card key={order.id}>
                 <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <CardTitle className="flex items-center gap-2">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start">
+                    <div className="min-w-0">
+                      <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
                         <Package className="h-5 w-5" />
                         Order #{order.id}
                       </CardTitle>
-                      <CardDescription className="flex items-center gap-4 mt-2">
+                      <CardDescription className="flex flex-col gap-2 mt-2 sm:flex-row sm:items-center sm:gap-4">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" />
                           {formatDate(order.createdAt)}
@@ -428,7 +428,7 @@ export default function OrderHistory() {
                         )}
                       </CardDescription>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(
                           order.status,
@@ -446,7 +446,7 @@ export default function OrderHistory() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="text-red-600 border-red-300 hover:bg-red-50 hover:text-red-700"
+                                className="text-red-600 border-red-300 hover:bg-red-50 hover:text-red-700 w-full sm:w-auto"
                                 onClick={() => {
                                   setSelectedOrderId(order.id);
                                   setIsModalOpen(true);
@@ -517,32 +517,32 @@ export default function OrderHistory() {
                 </CardHeader>
 
                 <CardContent>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-6 lg:grid-cols-2">
                     <div>
                       <h4 className="font-semibold mb-2">Order Details</h4>
                       <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Items:</span>
-                          <span>{order.items.length} item(s)</span>
+                          <span className="text-left sm:text-right">{order.items.length} item(s)</span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Payment Method:</span>
-                          <span className="capitalize">
+                          <span className="capitalize text-left sm:text-right">
                             {order.payment?.method ||
                               order.paymentMethod ||
                               "Unknown"}
                           </span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Tracking ID:</span>
-                          <span className="capitalize">
+                          <span className="capitalize text-left sm:text-right">
                             {order?.trackingId || "Unknown"}
                           </span>
                         </div>
                         {order.payment?.razorpayPaymentId && (
-                          <div className="flex justify-between">
+                          <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                             <span>Payment ID:</span>
-                            <span className="text-xs font-mono">
+                            <span className="text-xs font-mono text-left sm:text-right">
                               {order.payment.razorpayPaymentId.slice(-8)}
                             </span>
                           </div>
@@ -556,7 +556,7 @@ export default function OrderHistory() {
                               {order.appliedDiscounts.map((discount) => (
                                 <div
                                   key={discount.id}
-                                  className="flex justify-between text-green-600"
+                                  className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center text-green-600"
                                 >
                                   <span>Code: {discount.code}</span>
                                   <span>
@@ -568,7 +568,7 @@ export default function OrderHistory() {
                               ))}
                             </div>
                           )}
-                        <div className="flex justify-between font-semibold">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center font-semibold">
                           <span>Total:</span>
                           <span>₹{order.total.toFixed(2)}</span>
                         </div>
@@ -578,24 +578,24 @@ export default function OrderHistory() {
                     <div>
                       <h4 className="font-semibold mb-2">Customer Details</h4>
                       <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Name:</span>
-                          <span>
+                          <span className="text-left sm:text-right">
                             {order.customerInfo?.firstName}{" "}
                             {order.customerInfo?.lastName}
                           </span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Phone:</span>
-                          <span>{order.customerInfo?.phone || "N/A"}</span>
+                          <span className="text-left sm:text-right">{order.customerInfo?.phone || "N/A"}</span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Email:</span>
-                          <span>{order.customerInfo?.email || "N/A"}</span>
+                          <span className="text-left sm:text-right">{order.customerInfo?.email || "N/A"}</span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                           <span>Address:</span>
-                          <span className="text-right">
+                          <span className="text-left sm:text-right">
                             {order.customerInfo ? (
                               <>
                                 {order.customerInfo.address}
@@ -610,9 +610,9 @@ export default function OrderHistory() {
                           </span>
                         </div>
                         {order.customerInfo?.notes && (
-                          <div className="flex justify-between">
+                          <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start">
                             <span>Notes:</span>
-                            <span>{order.customerInfo.notes}</span>
+                            <span className="text-left sm:text-right">{order.customerInfo.notes}</span>
                           </div>
                         )}
                       </div>
@@ -628,7 +628,7 @@ export default function OrderHistory() {
                           {order.items.map((item, index) => (
                             <div
                               key={`${item.orderId}-${item.productId}-${index}`}
-                              className="flex items-center gap-4 p-3 border rounded-lg"
+                              className="flex flex-col gap-3 p-3 border rounded-lg sm:flex-row sm:items-center"
                             >
                               {item.product?.imageUrl && (
                                 <img
@@ -637,7 +637,7 @@ export default function OrderHistory() {
                                   onError={(e) => {
                                     e.currentTarget.src = placeholderImage;
                                   }}
-                                  className="w-16 h-16 object-cover rounded-md"
+                                  className="w-16 h-16 object-cover rounded-md self-start sm:self-auto"
                                 />
                               )}
                               <div className="flex-1">
@@ -667,7 +667,7 @@ export default function OrderHistory() {
                                   )}
                                 </div>
                               </div>
-                              <div className="text-right">
+                              <div className="text-left sm:text-right">
                                 <div className="text-sm text-gray-500">
                                   Total
                                 </div>
@@ -677,7 +677,7 @@ export default function OrderHistory() {
                                   {/* Review Button - Only show for delivered orders */}
                               {order.status.toLowerCase() === "delivered" && (
                                 <Button
-                                className="mt-2"
+                                className="mt-2 w-full sm:w-auto"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => {

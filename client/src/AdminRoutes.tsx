@@ -10,6 +10,7 @@ import AdminFarmersPage from "@/pages/admin/farmers";
 import AdminInventory from "@/pages/admin/inventory";
 import AdminDiscounts from "@/pages/admin/discounts";
 import AdminSettings from "@/pages/admin/settings";
+import AdminSeoPage from "@/pages/admin/seo";
 import AdminNewsletter from "@/pages/admin/newsletter";
 import AdminMessagesWithLayout from "@/pages/admin/messages";
 import AdminTeamMembers from "@/pages/admin/team-members";
@@ -43,6 +44,7 @@ export const AdminRoutes = () => {
             component={AdminOrderCancellations}
           />
           <Route path="/admin/settings" component={AdminSettings} />
+          <Route path="/admin/seo" component={AdminSeoPage} />
         </Switch>
       </AdminLayout>
     </AdminAuthWrapper>

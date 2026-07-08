@@ -15,6 +15,15 @@ interface SiteSettings {
   siteName: string;
   siteTagline: string;
   siteLogo: string | null;
+  seoPages: Record<string, {
+    title: string;
+    description: string;
+    keywords: string;
+    ogTitle: string;
+    ogDescription: string;
+    canonical: string;
+    content: string;
+  }>;
   storeInfo: {
     email: string;
     phone: string;
@@ -58,10 +67,20 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       return acc;
     }, {});
 console.log('>>>>>>>> settingsMap', rawSettings);
+    let seoPages = {};
+    try {
+      if (settingsMap.seo_pages) {
+        seoPages = JSON.parse(settingsMap.seo_pages);
+      }
+    } catch {
+      seoPages = {};
+    }
+
     return {
       siteName: settingsMap.site_name || 'HarvestDirect',
       siteTagline: settingsMap.site_tagline || 'Fresh from Farm to Your Table',
       siteLogo: settingsMap.site_logo || null,
+      seoPages,
       storeInfo: {
         email: settingsMap.store_email || 'contact@harvestdirect.com',
         phone: settingsMap.store_phone || '+1 (555) 123-4567',
